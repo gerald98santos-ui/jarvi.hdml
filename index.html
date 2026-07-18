@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#050510"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="EnglishPath"/>
+<title>EnglishPath 🇺🇸</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050510;
+  --bg2:#08081a;
+  --surface:#0d0d22;
+  --card:#111128;
+  --card2:#161635;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.14);
+  --blue:#4f8eff;
+  --blue2:#7eb3ff;
+  --gold:#f5c842;
+  --gold2:#ffe080;
+  --green:#2ddb81;
+  --red:#ff4f72;
+  --purple:#a855f7;
+  --cyan:#22d3ee;
+  --text:#f0f0ff;
+  --muted:#6b6b99;
+  --muted2:#9090bb;
+  --r:20px;
+  --display:'Clash Display',sans-serif;
+  --body:'Plus Jakarta Sans',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Animated background */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite alternate}
+.orb1{width:300px;height:300px;background:radial-gradient(circle,rgba(79,142,255,0.15),transparent);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:250px;height:250px;background:radial-gradient(circle,rgba(168,85,247,0.12),transparent);bottom:200px;left:-80px;animation-delay:-3s}
+.orb3{width:200px;height:200px;background:radial-gradient(circle,rgba(34,211,238,0.1),transparent);top:40%;right:-60px;animation-delay:-6s}
+@keyframes orbFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-30px) scale(1.1)}}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4}
+
+/* ─── SCROLL CONTAINER ─── */
+.app-scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;z-index:1;-webkit-overflow-scrolling:touch;padding-bottom:80px}
+.app-scroll::-webkit-scrollbar{display:none}
+
+/* ─── HEADER ─── */
+.header{padding:52px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-0.5px}
+.logo span{background:linear-gradient(135deg,#4f8eff,#a855f7,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.xp-badge{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(245,200,66,0.12);
+  border:1px solid rgba(245,200,66,0.3);
+  border-radius:99px;padding:7px 14px;cursor:pointer
+}
+.xp-star{font-size:14px}
+.xp-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gold)}
+
+/* ─── STREAK ─── */
+.streak-bar{
+  margin:0 22px 20px;
+  background:linear-gradient(135deg,rgba(245,200,66,0.08),rgba(255,80,112,0.06));
+  border:1px solid rgba(245,200,66,0.2);
+  border-radius:16px;padding:14px 18px;
+  display:flex;align-items:center;gap:14px
+}
+.streak-fire{font-size:28px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.streak-info{flex:1}
+.streak-num{font-family:var(--display);font-size:22px;font-weight:700;color:var(--gold);line-height:1}
+.streak-label{font-size:12px;color:var(--muted2);margin-top:2px}
+.streak-days{display:flex;gap:6px}
+.streak-day{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);transition:all 0.3s}
+.streak-day.done{background:var(--gold);border-color:var(--gold);color:#000}
+
+/* ─── SECTION LABEL ─── */
+.sec{padding:0 22px;margin-bottom:12px}
+.sec-title{font-family:var(--display);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.sec-sub{font-size:18px;font-family:var(--display);font-weight:700;color:var(--text)}
+
+/* ─── SKILL TRACK (horizontal scroll) ─── */
+.skill-scroll{padding:0 22px;display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;margin-bottom:24px}
+.skill-scroll::-webkit-scrollbar{display:none}
+.skill-card{
+  flex-shrink:0;width:140px;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:18px;padding:18px 16px;cursor:pointer;
+  transition:all 0.2s ease;position:relative;overflow:hidden
+}
+.skill-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.2s;border-radius:18px}
+.skill-card.vocab::before{background:linear-gradient(135deg,rgba(79,142,255,0.15),transparent)}
+.skill-card.grammar::before{background:linear-gradient(135deg,rgba(168,85,247,0.15),transparent)}
+.skill-card.pronunciation::before{background:linear-gradient(135deg,rgba(34,211,238,0.15),transparent)}
+.skill-card.conversation::before{background:linear-gradient(135deg,rgba(45,219,129,0.15),transparent)}
+.skill-card.phrasal::before{background:linear-gradient(135deg,rgba(245,200,66,0.15),transparent)}
+.skill-card:active::before{opacity:1}
+.skill-icon{font-size:28px;margin-bottom:10px}
+.skill-name{font-family:var(--display);font-size:14px;font-weight:700;margin-bottom:6px}
+.skill-prog-bg{height:4px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
+.skill-prog-fill{height:100%;border-radius:99px;transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1)}
+.vocab .skill-prog-fill{background:var(--blue)}
+.grammar .skill-prog-fill{background:var(--purple)}
+.pronunciation .skill-prog-fill{background:var(--cyan)}
+.conversation .skill-prog-fill{background:var(--green)}
+.phrasal .skill-prog-fill{background:var(--gold)}
+.skill-pct{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ─── DAILY LESSONS ─── */
+.lessons-grid{padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.lesson-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:18px;
+  padding:18px 16px;cursor:pointer;transition:all 0.2s ease;position:relative;overflow:hidden
+}
+.lesson-card:active{transform:scale(0.96)}
+.lesson-card.featured{grid-column:1/-1;background:linear-gradient(135deg,#0d1a3a,#1a0d35);border-color:rgba(79,142,255,0.3)}
+.lesson-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  border-radius:99px;padding:4px 10px;margin-bottom:12px
+}
+.badge-new{background:rgba(45,219,129,0.15);color:var(--green);border:1px solid rgba(45,219,129,0.3)}
+.badge-hot{background:rgba(255,79,114,0.15);color:var(--red);border:1px solid rgba(255,79,114,0.3)}
+.badge-review{background:rgba(245,200,66,0.15);color:var(--gold);border:1px solid rgba(245,200,66,0.3)}
+.badge-ai{background:rgba(168,85,247,0.15);color:var(--purple);border:1px solid rgba(168,85,247,0.3)}
+.lesson-title{font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:4px}
+.lesson-desc{font-size:12px;color:var(--muted2);line-height:1.5}
+.lesson-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.lesson-xp{font-family:var(--mono);font-size:11px;color:var(--gold)}
+.lesson-time{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;z-index:100;
+  background:rgba(5,5,16,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--border2);
+  display:flex;padding:10px 0 max(20px, env(safe-area-inset-bottom))
+}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--muted);transition:color 0.15s;user-select:none;padding:6px 0}
+.nav-btn.active{color:var(--blue)}
+.nav-btn.active .nav-ico{transform:scale(1.15)}
+.nav-ico{font-size:22px;transition:transform 0.15s}
+.nav-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+/* ─── PAGES ─── */
+.page{display:none;animation:fadeUp 0.3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MODAL / LESSON SCREEN ─── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+  align-items:flex-end;justify-content:center
+}
+.modal-overlay.open{display:flex;animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{
+  width:100%;max-width:480px;max-height:92dvh;
+  background:var(--bg2);border-radius:28px 28px 0 0;
+  border-top:1px solid var(--border2);
+  overflow-y:auto;padding-bottom:40px;
+  animation:slideUp 0.35s cubic-bezier(0.34,1.2,0.64,1)
+}
+.modal-sheet::-webkit-scrollbar{display:none}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:99px;margin:14px auto 20px}
+.modal-header{padding:0 24px 20px;display:flex;justify-content:space-between;align-items:flex-start}
+.modal-title{font-family:var(--display);font-size:24px;font-weight:700}
+.modal-close{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--muted)}
+.modal-body{padding:0 24px}
+
+/* ─── VOCABULARY MODULE ─── */
+.vocab-card{
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--border2);border-radius:20px;
+  padding:32px 24px;text-align:center;margin-bottom:20px;
+  position:relative;overflow:hidden;cursor:pointer
+}
+.vocab-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle at 60% 40%,rgba(79,142,255,0.08),transparent 60%);
+  pointer-events:none
+}
+.vocab-word{font-family:var(--display);font-size:42px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.vocab-phonetic{font-family:var(--mono);font-size:16px;color:var(--blue2);margin-bottom:16px}
+.vocab-type{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple);background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);padding:4px 12px;border-radius:99px;display:inline-block;margin-bottom:16px}
+.vocab-translation{font-size:20px;font-weight:600;color:var(--gold);margin-bottom:12px}
+.vocab-example{font-size:14px;color:var(--muted2);font-style:italic;line-height:1.6;padding:12px 16px;background:rgba(255,255,255,0.04);border-radius:12px;border-left:3px solid var(--blue)}
+.vocab-example em{color:var(--blue2);font-style:normal;font-weight:600}
+.vocab-nav{display:flex;gap:12px}
+.vocab-btn{flex:1;padding:14px;border-radius:14px;border:none;font-family:var(--body);font-size:15px;font-weight:700;cursor:pointer;transition:all 0.15s}
+.vocab-btn:active{transform:scale(0.96)}
+.btn-skip{background:var(--card);color:var(--muted2);border:1px solid var(--border2)}
+.btn-got{background:var(--green);color:#000}
+.btn-audio{background:rgba(79,142,255,0.15);border:1px solid rgba(79,142,255,0.3);color:var(--blue);width:52px;flex:none;font-size:20px}
+.vocab-progress{display:flex;gap:4px;margin-bottom:20px}
+.vp-dot{flex:1;height:5px;border-radius:99px;background:var(--border2);transition:all 0.3s}
+.vp-dot.done{background:var(--green)}
+.vp-dot.current{background:var(--blue)}
+
+/* ─── GRAMMAR MODULE ─── */
+.grammar-topic{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:16px 18px;margin-bottom:12px;
+  cursor:pointer;display:flex;align-items:center;gap:14px;transition:all 0.15s
+}
+.grammar-topic:active{transform:scale(0.98);border-color:var(--purple)}
+.grammar-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.grammar-info{flex:1}
+.grammar-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.grammar-desc{font-size:12px;color:var(--muted2)}
+.grammar-badge{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700}
+.lvl-a1{background:rgba(45,219,129,0.12);color:var(--green)}
+.lvl-a2{background:rgba(34,211,238,0.12);color:var(--cyan)}
+.lvl-b1{background:rgba(79,142,255,0.12);color:var(--blue)}
+.lvl-b2{background:rgba(168,85,247,0.12);color:var(--purple)}
+.lvl-c1{background:rgba(245,200,66,0.12);color:var(--gold)}
+
+/* Grammar lesson content */
+.grammar-lesson{padding:0 24px}
+.rule-box{background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(79,142,255,0.08));border:1px solid rgba(168,85,247,0.25);border-radius:16px;padding:20px;margin-bottom:20px}
+.rule-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+.rule-text{font-size:15px;line-height:1.7;color:var(--text)}
+.rule-formula{font-family:var(--mono);font-size:15px;background:rgba(0,0,0,0.3);padding:12px 16px;border-radius:10px;margin:12px 0;color:var(--cyan);letter-spacing:0.5px}
+.examples-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.example-row{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+.ex-flag{font-size:16px;flex-shrink:0;margin-top:2px}
+.ex-text{font-size:14px;line-height:1.6}
+.ex-en{color:var(--text);font-weight:500}
+.ex-es{color:var(--muted2);font-size:13px;margin-top:2px}
+
+/* ─── QUIZ MODULE ─── */
+.quiz-header{padding:0 24px 24px;text-align:center}
+.quiz-progress-bar{height:6px;background:var(--border2);border-radius:99px;margin-bottom:20px;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width 0.5s ease}
+.quiz-q-num{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.quiz-question{font-family:var(--display);font-size:20px;font-weight:700;line-height:1.4}
+.quiz-body{padding:0 24px}
+.quiz-sentence{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:20px;margin-bottom:20px;
+  font-size:18px;font-weight:600;text-align:center;line-height:1.7
+}
+.quiz-blank{
+  display:inline-block;min-width:80px;padding:2px 12px;
+  border-bottom:2px solid var(--blue);color:var(--blue);
+  font-weight:700;letter-spacing:1px
+}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-option{
+  background:var(--card);border:2px solid var(--border2);
+  border-radius:14px;padding:16px 12px;text-align:center;
+  font-size:15px;font-weight:600;cursor:pointer;transition:all 0.15s;
+  color:var(--text)
+}
+.quiz-option:active{transform:scale(0.96)}
+.quiz-option.correct{background:rgba(45,219,129,0.15);border-color:var(--green);color:var(--green)}
+.quiz-option.wrong{background:rgba(255,79,114,0.15);border-color:var(--red);color:var(--red)}
+.quiz-option.disabled{pointer-events:none;opacity:0.5}
+.quiz-feedback{
+  margin-top:20px;padding:16px 20px;border-radius:14px;
+  display:none;animation:slideDown 0.25s ease
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.quiz-feedback.correct{background:rgba(45,219,129,0.12);border:1px solid rgba(45,219,129,0.3)}
+.quiz-feedback.wrong{background:rgba(255,79,114,0.12);border:1px solid rgba(255,79,114,0.3)}
+.feedback-title{font-weight:800;font-size:16px;margin-bottom:4px}
+.feedback-correct .feedback-title{color:var(--green)}
+.feedback-wrong .feedback-title{color:var(--red)}
+.feedback-exp{font-size:13px;color:var(--muted2);line-height:1.5}
+.quiz-next-btn{
+  width:100%;margin-top:20px;padding:18px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border:none;border-radius:14px;color:#fff;
+  font-family:var(--display);font-size:17px;font-weight:700;
+  cursor:pointer;display:none;transition:all 0.15s
+}
+.quiz-next-btn:active{transform:scale(0.97)}
+
+/* ─── PRONUNCIATION MODULE ─── */
+.phono-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.phono-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:12px 8px;text-align:center;
+  cursor:pointer;transition:all 0.2s
+}
+.phono-card:active{background:rgba(34,211,238,0.1);border-color:var(--cyan);transform:scale(0.95)}
+.phono-sym{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--cyan)}
+.phono-ex{font-size:10px;color:var(--muted);margin-top:4px}
+.sounds-section{margin-bottom:20px}
+.sounds-title{font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding:0 24px}
+.sound-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 24px;cursor:pointer;transition:background 0.15s;
+  border-bottom:1px solid var(--border)
+}
+.sound-item:active{background:rgba(255,255,255,0.03)}
+.sound-play{width:40px;height:40px;border-radius:12px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sound-info{flex:1}
+.sound-word{font-size:16px;font-weight:700}
+.sound-phonetic{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-top:2px}
+.sound-translation{font-size:12px;color:var(--muted2)}
+.sound-diff{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:600}
+.diff-easy{background:rgba(45,219,129,0.1);color:var(--green)}
+.diff-hard{background:rgba(255,79,114,0.1);color:var(--red)}
+
+/* ─── PHRASES / CONVERSATION ─── */
+.phrase-cat{display:flex;gap:10px;padding:0 22px 16px;overflow-x:auto}
+.phrase-cat::-webkit-scrollbar{display:none}
+.pcat-btn{
+  flex-shrink:0;padding:8px 16px;border-radius:99px;
+  border:1.5px solid var(--border2);background:var(--card);
+  font-size:13px;font-weight:600;cursor:pointer;color:var(--muted2);
+  transition:all 0.15s;white-space:nowrap
+}
+.pcat-btn.active{background:rgba(79,142,255,0.15);border-color:var(--blue);color:var(--blue)}
+.phrase-item{
+  display:flex;gap:14px;padding:16px 22px;
+  border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s
+}
+.phrase-item:active{background:rgba(255,255,255,0.03)}
+.phrase-flag{font-size:22px;flex-shrink:0;margin-top:4px}
+.phrase-texts{flex:1}
+.phrase-en{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+.phrase-es{font-size:13px;color:var(--muted2)}
+.phrase-play{width:36px;height:36px;border-radius:10px;background:rgba(79,142,255,0.1);border:1px solid rgba(79,142,255,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;align-self:center}
+.phrase-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-top:6px}
+.tag-formal{background:rgba(168,85,247,0.1);color:var(--purple)}
+.tag-casual{background:rgba(45,219,129,0.1);color:var(--green)}
+.tag-business{background:rgba(79,142,255,0.1);color:var(--blue)}
+
+/* ─── PROFILE / STATS ─── */
+.profile-hero{padding:24px 22px;text-align:center;margin-bottom:8px}
+.profile-avatar{
+  width:80px;height:80px;border-radius:24px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;margin:0 auto 12px;
+  box-shadow:0 0 40px rgba(79,142,255,0.3)
+}
+.profile-name{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:4px}
+.profile-level{font-size:13px;color:var(--muted2)}
+.level-bar{margin:16px 22px 0;background:var(--border2);border-radius:99px;height:8px;overflow:hidden}
+.level-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width 1s ease}
+.level-labels{display:flex;justify-content:space-between;padding:6px 22px;font-size:11px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:18px}
+.stat-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--blue);line-height:1}
+.stat-label{font-size:12px;color:var(--muted2);margin-top:4px}
+.achievements{padding:0 22px;margin-bottom:20px}
+.ach-title{font-family:var(--display);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ach-item{text-align:center;cursor:pointer}
+.ach-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;border:2px solid var(--border2);transition:all 0.2s}
+.ach-icon.unlocked{box-shadow:0 0 20px rgba(245,200,66,0.3);border-color:var(--gold)}
+.ach-icon.locked{filter:grayscale(1);opacity:0.4}
+.ach-name{font-size:10px;color:var(--muted);text-align:center;font-weight:600}
+
+/* ─── MODAL GRAMMAR DETAIL ─── */
+.grammar-detail{padding:0 24px}
+.tip-box{background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.2);border-radius:14px;padding:16px;margin-top:16px}
+.tip-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.tip-text{font-size:13px;color:var(--muted2);line-height:1.6}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:90px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--green);color:#000;
+  font-weight:800;font-size:14px;
+  padding:12px 22px;border-radius:99px;
+  opacity:0;transition:all 0.3s ease;
+  pointer-events:none;z-index:9998;white-space:nowrap;
+  font-family:var(--body)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media(max-height:700px){.streak-bar{padding:10px 14px}.streak-fire{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="app-scroll" id="appScroll">
+
+  <!-- ══ HOME PAGE ══ -->
+  <div class="page active" id="page-home">
+
+    <div class="header">
+      <div class="logo">English<span>Path</span></div>
+      <div class="xp-badge" onclick="showPage('profile')">
+        <span class="xp-star">⭐</span>
+        <span class="xp-val" id="xpDisplay">0 XP</span>
+      </div>
+    </div>
+
+    <div class="streak-bar">
+      <span class="streak-fire">🔥</span>
+      <div class="streak-info">
+        <div class="streak-num" id="streakNum">0</div>
+        <div class="streak-label">días de racha</div>
+      </div>
+      <div class="streak-days" id="streakDays"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">Tu progreso</div>
+      <div class="sec-sub">Habilidades</div>
+    </div>
+    <div class="skill-scroll" id="skillScroll"></div>
+
+    <div class="sec">
+      <div class="sec-title">Lecciones de hoy</div>
+      <div class="sec-sub">Continúa aprendiendo</div>
+    </div>
+    <div class="lessons-grid">
+      <div class="lesson-card featured" onclick="openModule('vocab')">
+        <div class="lesson-badge badge-hot">🔥 Popular</div>
+        <div class="lesson-title">Vocabulario Esencial</div>
+        <div class="lesson-desc">500+ palabras más usadas en inglés con ejemplos reales</div>
+        <div class="lesson-footer">
+          <div class="lesson-xp">⭐ +15 XP</div>
+          <div class="lesson-time">⏱ 5 min</div>
+        </div>
+      </div>
+      <div class="lesson-card" onclick="openModule('grammar')">
+        <div class="lesson-badge badge-new">✨ Nuevo</div>
+        <div class="lesson-title">Gramática</div>
+        <div class="lesson-desc">Tiempos verbales, artículos, preposiciones y más</div>
+        <div class="lesson-footer">
+          <div class="lesson-xp">⭐ +20 XP</div>
+          <div class="lesson-time">⏱ 8 min</div>
+        </div>
+      </div>
+      <div class="lesson-card" onclick="openModule('quiz')">
+        <div class="lesson-badge badge-review">📝 Quiz</div>
+        <div class="lesson-title">Practica</div>
+        <div class="lesson-desc">Ejercicios interactivos para reforzar lo aprendido</div>
+        <div class="lesson-footer">
+          <div class="lesson-xp">⭐ +25 XP</div>
+          <div class="lesson-time">⏱ 10 min</div>
+        </div>
+      </div>
+      <div class="lesson-card" onclick="openModule('pronunciation')">
+        <div class="lesson-badge badge-ai">🔊 Audio</div>
+        <div class="lesson-title">Pronunciación</div>
+        <div class="lesson-desc">Sonidos del inglés y cómo dominarlos</div>
+        <div class="lesson-footer">
+          <div class="lesson-xp">⭐ +10 XP</div>
+          <div class="lesson-time">⏱ 6 min</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end home -->
+
+  <!-- ══ PHRASES PAGE ══ -->
+  <div class="page" id="page-phrases">
+    <div class="header">
+      <div class="logo">Frases <span>Clave</span></div>
+    </div>
+    <div class="phrase-cat" id="phraseCats"></div>
+    <div id="phraseList"></div>
+  </div>
+
+  <!-- ══ PROFILE PAGE ══ -->
+  <div class="page" id="page-profile">
+    <div class="header">
+      <div class="logo">Mi <span>Perfil</span></div>
+    </div>
+    <div class="profile-hero">
+      <div class="profile-avatar">🧑‍🎓</div>
+      <div class="profile-name">Estudiante</div>
+      <div class="profile-level" id="profileLevel">Nivel A1 — Principiante</div>
+    </div>
+    <div class="level-bar"><div class="level-fill" id="levelFill" style="width:0%"></div></div>
+    <div class="level-labels"><span id="levelCur">0 XP</span><span id="levelNext">100 XP para A2</span></div>
+    <br>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val" id="st-xp">0</div><div class="stat-label">⭐ XP Total</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-streak">0</div><div class="stat-label">🔥 Racha actual</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-words">0</div><div class="stat-label">📖 Palabras vistas</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-correct">0%</div><div class="stat-label">✅ Aciertos quiz</div></div>
+    </div>
+    <div class="achievements">
+      <div class="ach-title">Logros</div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </div>
+
+</div><!-- end appScroll -->
+
+<!-- ══ BOTTOM NAV ══ -->
+<nav class="bottom-nav">
+  <div class="nav-btn active" onclick="showPage('home')" id="nav-home">
+    <span class="nav-ico">🏠</span><span class="nav-lbl">Inicio</span>
+  </div>
+  <div class="nav-btn" onclick="showPage('phrases')" id="nav-phrases">
+    <span class="nav-ico">💬</span><span class="nav-lbl">Frases</span>
+  </div>
+  <div class="nav-btn" onclick="openModule('quiz')" id="nav-quiz">
+    <span class="nav-ico">📝</span><span class="nav-lbl">Quiz</span>
+  </div>
+  <div class="nav-btn" onclick="showPage('profile')" id="nav-profile">
+    <span class="nav-ico">👤</span><span class="nav-lbl">Perfil</span>
+  </div>
+</nav>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-handle"></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────
+const VOCAB = [
+  {word:"Hello",phonetic:"/həˈloʊ/",type:"interjection",es:"Hola",example:"<em>Hello</em>, how are you today?",tag:"Saludos"},
+  {word:"Beautiful",phonetic:"/ˈbjuːtɪfəl/",type:"adjective",es:"Hermoso/a",example:"The sunset is absolutely <em>beautiful</em>.",tag:"Descripción"},
+  {word:"Friend",phonetic:"/frɛnd/",type:"noun",es:"Amigo/a",example:"She is my best <em>friend</em> from college.",tag:"Personas"},
+  {word:"Work",phonetic:"/wɜːrk/",type:"verb / noun",es:"Trabajar / Trabajo",example:"I <em>work</em> at a software company.",tag:"Trabajo"},
+  {word:"Happy",phonetic:"/ˈhæpi/",type:"adjective",es:"Feliz / Contento",example:"I feel very <em>happy</em> today!",tag:"Emociones"},
+  {word:"Travel",phonetic:"/ˈtrævəl/",type:"verb / noun",es:"Viajar / Viaje",example:"I love to <em>travel</em> to new countries.",tag:"Actividades"},
+  {word:"Food",phonetic:"/fuːd/",type:"noun",es:"Comida",example:"This <em>food</em> tastes amazing!",tag:"Cotidiano"},
+  {word:"Dream",phonetic:"/driːm/",type:"noun / verb",es:"Sueño / Soñar",example:"Follow your <em>dream</em> no matter what.",tag:"Motivación"},
+  {word:"Learn",phonetic:"/lɜːrn/",type:"verb",es:"Aprender",example:"You can <em>learn</em> English every day.",tag:"Educación"},
+  {word:"Strong",phonetic:"/strɒŋ/",type:"adjective",es:"Fuerte",example:"She is a <em>strong</em> and independent person.",tag:"Descripción"},
+  {word:"Opportunity",phonetic:"/ˌɒpərˈtjuːnɪti/",type:"noun",es:"Oportunidad",example:"This is a great <em>opportunity</em> for growth.",tag:"Trabajo"},
+  {word:"Understand",phonetic:"/ˌʌndəˈstænd/",type:"verb",es:"Entender / Comprender",example:"Do you <em>understand</em> what I said?",tag:"Comunicación"},
+];
+
+const GRAMMAR_TOPICS = [
+  {
+    id:"present_simple",icon:"⏱️",name:"Present Simple",desc:"Hechos, rutinas y verdades",level:"A1",color:"rgba(45,219,129,0.1)",
+    formula:"Subject + Verb (base) / Subject + Verb + s/es (3rd person)",
+    rule:"Usamos el Present Simple para hablar de hábitos, rutinas diarias, hechos generales y verdades universales.",
+    examples:[
+      {en:"I drink coffee every morning.",es:"Bebo café cada mañana."},
+      {en:"She works at a hospital.",es:"Ella trabaja en un hospital."},
+      {en:"The sun rises in the east.",es:"El sol sale por el este."},
+      {en:"They don't like vegetables.",es:"A ellos no les gustan las verduras."},
+    ],
+    tip:"Para la 3ra persona singular (he/she/it) añade -s o -es al verbo. ej: he work→works, she teach→teaches"
+  },
+  {
+    id:"present_continuous",icon:"▶️",name:"Present Continuous",desc:"Acciones en progreso ahora mismo",level:"A1",color:"rgba(34,211,238,0.1)",
+    formula:"Subject + am/is/are + Verb-ing",
+    rule:"Usamos el Present Continuous para acciones que están ocurriendo en este momento o en un período cercano al presente.",
+    examples:[
+      {en:"I am studying English right now.",es:"Estoy estudiando inglés ahora mismo."},
+      {en:"She is cooking dinner.",es:"Ella está cocinando la cena."},
+      {en:"They are playing football.",es:"Ellos están jugando fútbol."},
+      {en:"We are not working today.",es:"Nosotros no estamos trabajando hoy."},
+    ],
+    tip:"Algunos verbos no se usan en continuous: know, like, love, hate, want, need, understand."
+  },
+  {
+    id:"past_simple",icon:"⏮️",name:"Past Simple",desc:"Acciones completadas en el pasado",level:"A2",color:"rgba(79,142,255,0.1)",
+    formula:"Subject + Verb (past form / -ed)",
+    rule:"El Past Simple se usa para acciones que comenzaron y terminaron en un momento específico del pasado.",
+    examples:[
+      {en:"I visited New York last year.",es:"Visité Nueva York el año pasado."},
+      {en:"She didn't go to the party.",es:"Ella no fue a la fiesta."},
+      {en:"Did you call him yesterday?",es:"¿Lo llamaste ayer?"},
+      {en:"We worked all night long.",es:"Trabajamos toda la noche."},
+    ],
+    tip:"Los verbos irregulares tienen formas únicas: go→went, see→saw, buy→bought, have→had."
+  },
+  {
+    id:"future_will",icon:"🔮",name:"Future — Will",desc:"Predicciones y decisiones espontáneas",level:"A2",color:"rgba(245,200,66,0.1)",
+    formula:"Subject + will + Verb (base form)",
+    rule:"Usamos 'will' para predicciones sobre el futuro, decisiones espontáneas y promesas.",
+    examples:[
+      {en:"I will call you tomorrow.",es:"Te llamaré mañana."},
+      {en:"She won't be at the meeting.",es:"Ella no estará en la reunión."},
+      {en:"It will probably rain tonight.",es:"Probablemente lloverá esta noche."},
+      {en:"Don't worry, I will help you.",es:"No te preocupes, yo te ayudaré."},
+    ],
+    tip:"'Will' es para decisiones en el momento. 'Going to' es para planes ya decididos. ej: I'm going to visit my parents this weekend."
+  },
+  {
+    id:"present_perfect",icon:"✅",name:"Present Perfect",desc:"Experiencias y acciones con efecto presente",level:"B1",color:"rgba(168,85,247,0.1)",
+    formula:"Subject + have/has + Past Participle",
+    rule:"El Present Perfect conecta el pasado con el presente. Se usa para experiencias de vida, acciones recientes y situaciones que continúan.",
+    examples:[
+      {en:"I have visited 10 countries.",es:"He visitado 10 países."},
+      {en:"She has just finished her homework.",es:"Ella acaba de terminar su tarea."},
+      {en:"Have you ever eaten sushi?",es:"¿Has comido sushi alguna vez?"},
+      {en:"We haven't seen that movie yet.",es:"Aún no hemos visto esa película."},
+    ],
+    tip:"Palabras clave: ever, never, already, yet, just, since, for. ej: I have lived here for 5 years."
+  },
+  {
+    id:"conditionals",icon:"🔀",name:"Conditionals (If)",desc:"Condiciones y sus consecuencias",level:"B1",color:"rgba(255,79,114,0.1)",
+    formula:"If + condition + result clause",
+    rule:"Los condicionales expresan situaciones hipotéticas. Hay 4 tipos: Zero, First, Second y Third conditional.",
+    examples:[
+      {en:"If you study, you will pass.",es:"Si estudias, pasarás."},
+      {en:"If I had money, I would travel.",es:"Si tuviera dinero, viajaría."},
+      {en:"If it rains, take an umbrella.",es:"Si llueve, toma un paraguas."},
+      {en:"If she had called, I would have answered.",es:"Si ella hubiera llamado, yo hubiera contestado."},
+    ],
+    tip:"1st conditional = situación real posible. 2nd conditional = situación imaginaria o improbable."
+  },
+  {
+    id:"passive_voice",icon:"🔄",name:"Passive Voice",desc:"Cuando el foco está en la acción",level:"B2",color:"rgba(34,211,238,0.08)",
+    formula:"Subject + to be (conjugated) + Past Participle",
+    rule:"La voz pasiva se usa cuando el agente es desconocido, irrelevante, o cuando queremos enfatizar el objeto de la acción.",
+    examples:[
+      {en:"The book was written in 1984.",es:"El libro fue escrito en 1984."},
+      {en:"English is spoken worldwide.",es:"El inglés se habla en todo el mundo."},
+      {en:"The car was being repaired.",es:"El carro estaba siendo reparado."},
+      {en:"This song has been heard by millions.",es:"Esta canción ha sido escuchada por millones."},
+    ],
+    tip:"Activa: 'They built this bridge in 1920.' → Pasiva: 'This bridge was built in 1920.'"
+  },
+  {
+    id:"modal_verbs",icon:"🎯",name:"Modal Verbs",desc:"can, must, should, might y más",level:"A2",color:"rgba(79,142,255,0.08)",
+    formula:"Subject + modal verb + Verb (base form)",
+    rule:"Los verbos modales expresan posibilidad, habilidad, permiso, obligación y consejo.",
+    examples:[
+      {en:"You should drink more water.",es:"Deberías tomar más agua."},
+      {en:"Can you speak Spanish?",es:"¿Puedes hablar español?"},
+      {en:"She must finish her work.",es:"Ella debe terminar su trabajo."},
+      {en:"It might rain tomorrow.",es:"Podría llover mañana."},
+    ],
+    tip:"can=habilidad/posibilidad, must=obligación fuerte, should=consejo, may/might=posibilidad, could=posibilidad pasada o sugerencia educada."
+  },
+];
+
+const QUIZ_QUESTIONS = [
+  {q:"Completa con el verbo correcto:",sentence:"She ___ to school every day.",blank:"goes",options:["go","goes","going","went"],correct:1,exp:"3ra persona singular (she) → verbo + 's'. She goes."},
+  {q:"Elige la opción correcta:",sentence:"I ___ English for 2 years.",blank:"have been learning",options:["learn","learned","have been learning","am learning"],correct:2,exp:"Acción que empezó en el pasado y continúa → Present Perfect Continuous."},
+  {q:"Selecciona la forma correcta:",sentence:"If I ___ rich, I would travel the world.",blank:"were",options:["am","was","were","be"],correct:2,exp:"2nd Conditional: If + past subjunctive (were para todas las personas)."},
+  {q:"¿Cuál es correcto?",sentence:"The letter ___ yesterday.",blank:"was sent",options:["sent","was sent","has sent","is sent"],correct:1,exp:"Voz pasiva en pasado: was/were + past participle. 'sent' es el participio de 'send'."},
+  {q:"Elige el modal correcto:",sentence:"You ___ smoke here, it's forbidden.",blank:"mustn't",options:["should","can","mustn't","might"],correct:2,exp:"'mustn't' expresa prohibición estricta. 'shouldn't' sería un consejo, no una prohibición."},
+  {q:"Completa con el tiempo correcto:",sentence:"By 2030, scientists ___ a cure.",blank:"will have found",options:["find","will find","will have found","found"],correct:2,exp:"Future Perfect: will + have + past participle. Para acciones completadas antes de un punto futuro."},
+  {q:"Selecciona la opción correcta:",sentence:"She asked me where ___ from.",blank:"I was",options:["was I","I was","I am","am I"],correct:1,exp:"En estilo indirecto (reported speech) se usa el orden normal: sujeto + verbo."},
+  {q:"¿Qué opción es correcta?",sentence:"I'm used to ___ early every day.",blank:"waking up",options:["wake","waking up","woken","woke"],correct:1,exp:"'be used to' + gerundio (-ing). No confundir con 'used to' + infinitivo para hábitos pasados."},
+];
+
+const PHRASES = {
+  "Greetings":[
+    {en:"How are you doing?",es:"¿Cómo estás?",tag:"casual"},
+    {en:"Nice to meet you!",es:"¡Mucho gusto en conocerte!",tag:"formal"},
+    {en:"Long time no see!",es:"¡Cuánto tiempo sin verte!",tag:"casual"},
+    {en:"What's up?",es:"¿Qué hay? / ¿Qué pasa?",tag:"casual"},
+    {en:"Good to see you again.",es:"Me alegra verte de nuevo.",tag:"formal"},
+  ],
+  "Work":[
+    {en:"I'd like to schedule a meeting.",es:"Me gustaría programar una reunión.",tag:"business"},
+    {en:"Can you elaborate on that?",es:"¿Puede dar más detalles sobre eso?",tag:"business"},
+    {en:"I'll get back to you on that.",es:"Te responderé sobre eso.",tag:"business"},
+    {en:"Let's touch base later.",es:"Hablemos después.",tag:"business"},
+    {en:"I'm swamped with work.",es:"Estoy agobiado de trabajo.",tag:"casual"},
+  ],
+  "Travel":[
+    {en:"Where is the nearest subway station?",es:"¿Dónde está la estación de metro más cercana?",tag:"casual"},
+    {en:"Can I get a table for two?",es:"¿Me puede dar una mesa para dos?",tag:"formal"},
+    {en:"How much does it cost?",es:"¿Cuánto cuesta?",tag:"casual"},
+    {en:"I'd like to check in, please.",es:"Me gustaría hacer el check-in, por favor.",tag:"formal"},
+    {en:"Is there Wi-Fi here?",es:"¿Hay Wi-Fi aquí?",tag:"casual"},
+  ],
+  "Feelings":[
+    {en:"I'm over the moon!",es:"¡Estoy muy emocionado/feliz!",tag:"casual"},
+    {en:"I'm a bit under the weather.",es:"Me siento algo mal / pachucho.",tag:"casual"},
+    {en:"That really bothers me.",es:"Eso realmente me molesta.",tag:"casual"},
+    {en:"I couldn't be more excited!",es:"¡No podría estar más emocionado!",tag:"casual"},
+    {en:"I'm feeling a bit overwhelmed.",es:"Me siento un poco abrumado.",tag:"casual"},
+  ],
+  "Phrasal":[
+    {en:"Give up — Don't give up!",es:"Rendirse — ¡No te rindas!",tag:"casual"},
+    {en:"Look forward to — I look forward to meeting you.",es:"Esperar con ansias — Espero conocerte.",tag:"formal"},
+    {en:"Come across — I came across an old friend.",es:"Toparse con — Me encontré con un viejo amigo.",tag:"casual"},
+    {en:"Figure out — I can't figure it out.",es:"Entender/resolver — No puedo entenderlo.",tag:"casual"},
+    {en:"Put off — Stop putting it off!",es:"Posponer — ¡Deja de posponerlo!",tag:"casual"},
+  ],
+};
+
+const ACHIEVEMENTS = [
+  {icon:"🌟",name:"Primera vez",unlocked:false},
+  {icon:"📚",name:"Lector",unlocked:false},
+  {icon:"🔥",name:"En racha",unlocked:false},
+  {icon:"🏆",name:"Campeón",unlocked:false},
+  {icon:"🎯",name:"Preciso",unlocked:false},
+  {icon:"⚡",name:"Rápido",unlocked:false},
+  {icon:"🌍",name:"Global",unlocked:false},
+  {icon:"💎",name:"Diamante",unlocked:false},
+];
+
+const SOUNDS = [
+  {sym:"/θ/",ex:"think",word:"Think",phonetic:"/θɪŋk/",es:"Pensar",diff:"hard"},
+  {sym:"/ð/",ex:"this",word:"This",phonetic:"/ðɪs/",es:"Este/Esta",diff:"hard"},
+  {sym:"/æ/",ex:"cat",word:"Cat",phonetic:"/kæt/",es:"Gato",diff:"hard"},
+  {sym:"/ɪ/",ex:"sit",word:"Sit",phonetic:"/sɪt/",es:"Sentarse",diff:"easy"},
+  {sym:"/ʌ/",ex:"cup",word:"Cup",phonetic:"/kʌp/",es:"Taza",diff:"easy"},
+  {sym:"/ɒ/",ex:"hot",word:"Hot",phonetic:"/hɒt/",es:"Caliente",diff:"easy"},
+  {sym:"/uː/",ex:"food",word:"Food",phonetic:"/fuːd/",es:"Comida",diff:"easy"},
+  {sym:"/ɜː/",ex:"bird",word:"Bird",phonetic:"/bɜːrd/",es:"Pájaro",diff:"hard"},
+  {sym:"/eɪ/",ex:"day",word:"Day",phonetic:"/deɪ/",es:"Día",diff:"easy"},
+  {sym:"/aɪ/",ex:"like",word:"Like",phonetic:"/laɪk/",es:"Gustar",diff:"easy"},
+  {sym:"/ɔɪ/",ex:"boy",word:"Boy",phonetic:"/bɔɪ/",es:"Niño",diff:"easy"},
+  {sym:"/aʊ/",ex:"now",word:"Now",phonetic:"/naʊ/",es:"Ahora",diff:"easy"},
+];
+
+// ─── STATE ───────────────────────────────────────────
+let state = {
+  xp: 0, streak: 0, wordsViewed: 0,
+  correctAnswers: 0, totalAnswers: 0,
+  lastLogin: null, skills:{vocab:0,grammar:0,pronunciation:0,conversation:0,phrasal:0},
+  achievements: ACHIEVEMENTS.map(a=>({...a})),
+  completedLessons: {}
+};
+let vocabIndex=0;
+let quizIndex=0, quizScore=0, quizTotal=0;
+let activePhraseCat='Greetings';
+
+function loadState(){
+  try{const s=localStorage.getItem('ep_state');if(s)state={...state,...JSON.parse(s)}}catch(e){}
+}
+function saveState(){localStorage.setItem('ep_state',JSON.stringify(state))}
+
+// ─── INIT ────────────────────────────────────────────
+loadState();
+checkStreak();
+renderHome();
+renderPhrases();
+renderProfile();
+
+function checkStreak(){
+  const today = new Date().toDateString();
+  if(state.lastLogin!==today){
+    if(state.lastLogin===new Date(Date.now()-86400000).toDateString()){
+      state.streak++;
+    } else if(!state.lastLogin){
+      state.streak=1;
+    } else {
+      const diff=(new Date()-new Date(state.lastLogin))/(1000*60*60*24);
+      if(diff>1.5) state.streak=1;
+      else state.streak++;
+    }
+    state.lastLogin=today;
+    saveState();
+  }
+}
+
+// ─── RENDER HOME ─────────────────────────────────────
+function renderHome(){
+  document.getElementById('xpDisplay').textContent=state.xp+' XP';
+  document.getElementById('streakNum').textContent=state.streak;
+
+  // Streak days
+  const days=['L','M','M','J','V','S','D'];
+  const today=new Date().getDay();
+  const adjustedToday=today===0?6:today-1;
+  const daysEl=document.getElementById('streakDays');
+  daysEl.innerHTML='';
+  days.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='streak-day'+(i<=adjustedToday?' done':'');
+    el.textContent=d;
+    daysEl.appendChild(el);
+  });
+
+  // Skills
+  const skillsData=[
+    {id:'vocab',icon:'📖',name:'Vocabulario',pct:state.skills.vocab,cls:'vocab'},
+    {id:'grammar',icon:'✏️',name:'Gramática',pct:state.skills.grammar,cls:'grammar'},
+    {id:'pronunciation',icon:'🔊',name:'Pronunciación',pct:state.skills.pronunciation,cls:'pronunciation'},
+    {id:'conversation',icon:'💬',name:'Conversación',pct:state.skills.conversation,cls:'conversation'},
+    {id:'phrasal',icon:'🗣️',name:'Phrasal Verbs',pct:state.skills.phrasal,cls:'phrasal'},
+  ];
+  const sc=document.getElementById('skillScroll');
+  sc.innerHTML='';
+  skillsData.forEach(s=>{
+    sc.innerHTML+=`
+    <div class="skill-card ${s.cls}" onclick="openModule('${s.id==='conversation'?'phrases':''}${s.id==='phrasal'?'phrases':''}${s.id==='pronunciation'?'pronunciation':''}${s.id==='vocab'?'vocab':''}${s.id==='grammar'?'grammar':''}')">
+      <div class="skill-icon">${s.icon}</div>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-prog-bg"><div class="skill-prog-fill" style="width:${s.pct}%"></div></div>
+      <div class="skill-pct">${s.pct}%</div>
+    </div>`;
+  });
+}
+
+// ─── NAVIGATION ──────────────────────────────────────
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name)?.classList.add('active');
+  document.getElementById('appScroll').scrollTop=0;
+  if(name==='profile') renderProfile();
+  if(name==='home') renderHome();
+}
+
+// ─── MODULES ─────────────────────────────────────────
+function openModule(mod){
+  const modal=document.getElementById('modalOverlay');
+  const content=document.getElementById('modalContent');
+  modal.classList.add('open');
+
+  if(mod==='vocab') content.innerHTML=buildVocabModal();
+  else if(mod==='grammar') content.innerHTML=buildGrammarModal();
+  else if(mod==='quiz') content.innerHTML=buildQuizModal();
+  else if(mod==='pronunciation') content.innerHTML=buildPronunciationModal();
+  else if(mod==='phrases') {showPage('phrases');closeModal();return;}
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+
+// ─── VOCAB MODAL ──────────────────────────────────────
+function buildVocabModal(){
+  vocabIndex=parseInt(localStorage.getItem('ep_vi')||'0')%VOCAB.length;
+  return `
+  <div class="modal-header">
+    <div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">MÓDULO</div>
+    <div class="modal-title">📖 Vocabulario</div></div>
+    <div class="modal-close" onclick="closeModal()">✕</div>
+  </div>
+  <div class="modal-body">
+    <div class="vocab-progress" id="vocabProgress"></div>
+    ${buildVocabCard()}
+    <div class="vocab-nav">
+      <button class="vocab-btn btn-audio" onclick="speakWord()" title="Escuchar">🔊</button>
+      <button class="vocab-btn btn-skip" onclick="nextVocab()">Siguiente →</button>
+      <button class="vocab-btn btn-got" onclick="gotVocab()">✓ La sé</button>
+    </div>
+  </div>`;
+}
+
+function buildVocabCard(){
+  const v=VOCAB[vocabIndex];
+  return `
+  <div class="vocab-card" onclick="speakWord()">
+    <div class="vocab-word">${v.word}</div>
+    <div class="vocab-phonetic">${v.phonetic}</div>
+    <div class="vocab-type">${v.type}</div>
+    <div class="vocab-translation">${v.es}</div>
+    <div class="vocab-example">${v.example}</div>
+  </div>`;
+}
+
+function updateVocabProgress(){
+  const container=document.getElementById('vocabProgress');
+  if(!container) return;
+  container.innerHTML='';
+  VOCAB.forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='vp-dot'+(i<vocabIndex?' done':i===vocabIndex?' current':'');
+    container.appendChild(d);
+  });
+}
+
+function nextVocab(){
+  vocabIndex=(vocabIndex+1)%VOCAB.length;
+  localStorage.setItem('ep_vi',vocabIndex);
+  state.wordsViewed++;
+  state.skills.vocab=Math.min(100,Math.round((state.wordsViewed/VOCAB.length)*100));
+  saveState();
+  const body=document.querySelector('.modal-body');
+  if(body){
+    body.querySelector('.vocab-card').outerHTML;
+    body.innerHTML=`
+      <div class="vocab-progress" id="vocabProgress"></div>
+      ${buildVocabCard()}
+      <div class="vocab-nav">
+        <button class="vocab-btn btn-audio" onclick="speakWord()" title="Escuchar">🔊</button>
+        <button class="vocab-btn btn-skip" onclick="nextVocab()">Siguiente →</button>
+        <button class="vocab-btn btn-got" onclick="gotVocab()">✓ La sé</button>
+      </div>`;
+    updateVocabProgress();
+  }
+}
+
+function gotVocab(){
+  addXP(5);
+  showToast('⭐ +5 XP — ¡Excelente!');
+  nextVocab();
+}
+
+function speakWord(){
+  const v=VOCAB[vocabIndex];
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(v.word);
+    u.lang='en-US';u.rate=0.85;u.pitch=1;
+    speechSynthesis.speak(u);
+    showToast('🔊 '+v.word);
+  } else showToast('Tu navegador no soporta audio');
+}
+
+// ─── GRAMMAR MODAL ───────────────────────────────────
+function buildGrammarModal(){
+  return `
+  <div class="modal-header">
+    <div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">MÓDULO</div>
+    <div class="modal-title">✏️ Gramática</div></div>
+    <div class="modal-close" onclick="closeModal()">✕</div>
+  </div>
+  <div class="modal-body" id="grammarBody">
+    ${GRAMMAR_TOPICS.map(t=>`
+    <div class="grammar-topic" onclick="showGrammarLesson('${t.id}')">
+      <div class="grammar-icon" style="background:${t.color}">${t.icon}</div>
+      <div class="grammar-info">
+        <div class="grammar-name">${t.name}</div>
+        <div class="grammar-desc">${t.desc}</div>
+      </div>
+      <div class="grammar-badge lvl-${t.level.toLowerCase()}">${t.level}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function showGrammarLesson(id){
+  const t=GRAMMAR_TOPICS.find(g=>g.id===id);
+  if(!t) return;
+  state.skills.grammar=Math.min(100,state.skills.grammar+Math.round(100/GRAMMAR_TOPICS.length));
+  addXP(10);saveState();
+  document.getElementById('grammarBody').innerHTML=`
+    <div style="padding:0 0 16px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="document.getElementById('grammarBody').innerHTML=buildGrammarList()">
+      <span style="color:var(--blue);font-size:18px">←</span>
+      <span style="font-size:13px;color:var(--muted2)">Volver a temas</span>
+    </div>
+    <div class="grammar-lesson">
+      <div style="margin-bottom:20px">
+        <div style="font-size:32px;margin-bottom:8px">${t.icon}</div>
+        <h2 style="font-family:var(--display);font-size:24px;font-weight:700;margin-bottom:6px">${t.name}</h2>
+        <div class="grammar-badge lvl-${t.level.toLowerCase()}" style="display:inline-block">${t.level} — ${t.desc}</div>
+      </div>
+      <div class="rule-box">
+        <div class="rule-title">📌 Regla</div>
+        <div class="rule-text">${t.rule}</div>
+        <div class="rule-formula">${t.formula}</div>
+      </div>
+      <div class="examples-title">📝 Ejemplos</div>
+      ${t.examples.map(e=>`
+      <div class="example-row">
+        <span class="ex-flag">🇺🇸</span>
+        <div><div class="ex-text ex-en">${e.en}</div><div class="ex-text ex-es">🇪🇸 ${e.es}</div></div>
+        <span style="cursor:pointer;font-size:16px;flex-shrink:0;margin-top:2px" onclick="speakText('${e.en.replace(/'/g,"\\'")}')">🔊</span>
+      </div>`).join('')}
+      <div class="tip-box">
+        <div class="tip-title">💡 Tip Pro</div>
+        <div class="tip-text">${t.tip}</div>
+      </div>
+      <br>
+    </div>`;
+}
+
+function buildGrammarList(){
+  return GRAMMAR_TOPICS.map(t=>`
+  <div class="grammar-topic" onclick="showGrammarLesson('${t.id}')">
+    <div class="grammar-icon" style="background:${t.color}">${t.icon}</div>
+    <div class="grammar-info">
+      <div class="grammar-name">${t.name}</div>
+      <div class="grammar-desc">${t.desc}</div>
+    </div>
+    <div class="grammar-badge lvl-${t.level.toLowerCase()}">${t.level}</div>
+  </div>`).join('');
+}
+
+function speakText(text){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=0.85;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ─── QUIZ MODAL ───────────────────────────────────────
+function buildQuizModal(){
+  quizIndex=0;quizScore=0;quizTotal=0;
+  return `
+  <div class="modal-header">
+    <div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">MÓDULO</div>
+    <div class="modal-title">📝 Quiz</div></div>
+    <div class="modal-close" onclick="closeModal()">✕</div>
+  </div>
+  <div id="quizContent">${renderQuizQuestion()}</div>`;
+}
+
+function renderQuizQuestion(){
+  if(quizIndex>=QUIZ_QUESTIONS.length) return renderQuizResults();
+  const q=QUIZ_QUESTIONS[quizIndex];
+  const pct=Math.round((quizIndex/QUIZ_QUESTIONS.length)*100);
+  return `
+  <div class="quiz-header">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q-num">Pregunta ${quizIndex+1} de ${QUIZ_QUESTIONS.length}</div>
+    <div class="quiz-question">${q.q}</div>
+  </div>
+  <div class="quiz-body">
+    <div class="quiz-sentence">${q.sentence.replace(q.blank,`<span class="quiz-blank">${'_'.repeat(Math.min(q.blank.length,8))}</span>`)}</div>
+    <div class="quiz-options">
+      ${q.options.map((opt,i)=>`<div class="quiz-option" onclick="selectAnswer(${i})" id="opt-${i}">${opt}</div>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-next-btn" id="quizNext" onclick="nextQuizQuestion()">
+      ${quizIndex===QUIZ_QUESTIONS.length-1?'Ver resultados ✓':'Siguiente →'}
+    </button>
+  </div>`;
+}
+
+function selectAnswer(idx){
+  const q=QUIZ_QUESTIONS[quizIndex];
+  const opts=document.querySelectorAll('.quiz-option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[idx].classList.add(idx===q.correct?'correct':'wrong');
+  if(idx!==q.correct) opts[q.correct].classList.add('correct');
+
+  const fb=document.getElementById('qFeedback');
+  const isCorrect=idx===q.correct;
+  if(isCorrect){quizScore++;addXP(15);}
+  quizTotal++;
+  state.correctAnswers+=(isCorrect?1:0);
+  state.totalAnswers++;
+  saveState();
+
+  fb.className=`quiz-feedback ${isCorrect?'correct':'wrong'}`;
+  fb.style.display='block';
+  fb.innerHTML=`<div class="feedback-title feedback-${isCorrect?'correct':'wrong'}">${isCorrect?'✅ ¡Correcto! +15 XP':'❌ Incorrecto'}</div>
+  <div class="feedback-exp">${q.exp}${!isCorrect?`<br><br><strong>Respuesta correcta:</strong> ${q.options[q.correct]}`:''}</div>`;
+  document.getElementById('quizNext').style.display='block';
+}
+
+function nextQuizQuestion(){
+  quizIndex++;
+  document.getElementById('quizContent').innerHTML=renderQuizQuestion();
+}
+
+function renderQuizResults(){
+  const pct=Math.round((quizScore/QUIZ_QUESTIONS.length)*100);
+  const emoji=pct>=80?'🏆':pct>=60?'⭐':'💪';
+  const msg=pct>=80?'¡Excelente! Eres un campeón':pct>=60?'¡Muy bien! Sigue practicando':'¡Buen intento! Practica más';
+  state.skills.grammar=Math.min(100,state.skills.grammar+5);saveState();
+  return `
+  <div style="text-align:center;padding:32px 24px 40px">
+    <div style="font-size:72px;margin-bottom:16px;animation:pulse 1.5s infinite">${emoji}</div>
+    <div style="font-family:var(--display);font-size:32px;font-weight:700;margin-bottom:8px">${pct}%</div>
+    <div style="font-size:16px;color:var(--muted2);margin-bottom:24px">${msg}</div>
+    <div style="font-family:var(--mono);font-size:18px;color:var(--gold);margin-bottom:32px">${quizScore}/${QUIZ_QUESTIONS.length} correctas</div>
+    <button class="quiz-next-btn" style="display:block" onclick="openModule('quiz')">🔄 Intentar de nuevo</button>
+    <br>
+    <button class="vocab-btn btn-skip" style="width:100%;padding:14px;border-radius:14px;font-size:15px;margin-top:10px" onclick="closeModal()">Cerrar</button>
+  </div>`;
+}
+
+// ─── PRONUNCIATION MODAL ─────────────────────────────
+function buildPronunciationModal(){
+  state.skills.pronunciation=Math.min(100,state.skills.pronunciation+10);saveState();
+  return `
+  <div class="modal-header">
+    <div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">MÓDULO</div>
+    <div class="modal-title">🔊 Pronunciación</div></div>
+    <div class="modal-close" onclick="closeModal()">✕</div>
+  </div>
+  <div class="modal-body">
+    <div style="font-size:13px;color:var(--muted2);margin-bottom:16px;line-height:1.6">
+      Toca cualquier símbolo o palabra para escuchar su pronunciación en inglés nativo.
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">SÍMBOLOS IPA</div>
+    <div class="phono-grid">
+      ${SOUNDS.map(s=>`
+      <div class="phono-card" onclick="speakText('${s.word}');showToast('🔊 ${s.word} — ${s.sym}')">
+        <div class="phono-sym">${s.sym}</div>
+        <div class="phono-ex">${s.ex}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="sounds-section">
+    <div class="sounds-title">SONIDOS DIFÍCILES PARA HISPANOHABLANTES</div>
+    ${SOUNDS.map(s=>`
+    <div class="sound-item" onclick="speakText('${s.word}');addXP(2)">
+      <div class="sound-play">🔊</div>
+      <div class="sound-info">
+        <div class="sound-word">${s.word}</div>
+        <div class="sound-phonetic">${s.phonetic}</div>
+        <div class="sound-translation">${s.es}</div>
+      </div>
+      <div class="sound-diff diff-${s.diff}">${s.diff==='hard'?'⚠️ Difícil':'✅ Fácil'}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ─── PHRASES ─────────────────────────────────────────
+function renderPhrases(){
+  const cats=Object.keys(PHRASES);
+  document.getElementById('phraseCats').innerHTML=cats.map(c=>
+    `<div class="pcat-btn${c===activePhraseCat?' active':''}" onclick="setPhraseCat('${c}')">${c}</div>`
+  ).join('');
+  const list=document.getElementById('phraseList');
+  list.innerHTML=PHRASES[activePhraseCat].map(p=>`
+  <div class="phrase-item" onclick="speakText('${p.en.replace(/'/g,"\\'")}');addXP(2)">
+    <div class="phrase-flag">🇺🇸</div>
+    <div class="phrase-texts">
+      <div class="phrase-en">${p.en}</div>
+      <div class="phrase-es">${p.es}</div>
+      <span class="phrase-tag tag-${p.tag}">${p.tag}</span>
+    </div>
+    <div class="phrase-play">🔊</div>
+  </div>`).join('');
+  state.skills.conversation=Math.min(100,state.skills.conversation+3);
+  state.skills.phrasal=Math.min(100,state.skills.phrasal+3);
+  saveState();
+}
+function setPhraseCat(cat){activePhraseCat=cat;renderPhrases();}
+
+// ─── PROFILE ─────────────────────────────────────────
+function renderProfile(){
+  const xpThresholds=[0,100,300,600,1000,1500,2200];
+  const levels=['A1','A1+','A2','A2+','B1','B1+','B2'];
+  let levelIdx=0;
+  for(let i=0;i<xpThresholds.length;i++){if(state.xp>=xpThresholds[i])levelIdx=i;}
+  const nextXP=xpThresholds[Math.min(levelIdx+1,xpThresholds.length-1)];
+  const curXP=xpThresholds[levelIdx];
+  const pct=Math.round(((state.xp-curXP)/(nextXP-curXP))*100);
+
+  document.getElementById('xpDisplay').textContent=state.xp+' XP';
+  document.getElementById('profileLevel').textContent='Nivel '+levels[levelIdx]+' — '+(levelIdx<2?'Principiante':levelIdx<4?'Intermedio':'Avanzado');
+  document.getElementById('levelFill').style.width=pct+'%';
+  document.getElementById('levelCur').textContent=state.xp+' XP';
+  document.getElementById('levelNext').textContent=nextXP+' XP para '+levels[Math.min(levelIdx+1,levels.length-1)];
+  document.getElementById('st-xp').textContent=state.xp;
+  document.getElementById('st-streak').textContent=state.streak;
+  document.getElementById('st-words').textContent=state.wordsViewed;
+  const acc=state.totalAnswers>0?Math.round((state.correctAnswers/state.totalAnswers)*100):0;
+  document.getElementById('st-correct').textContent=acc+'%';
+
+  // Achievements
+  if(state.xp>0) state.achievements[0].unlocked=true;
+  if(state.wordsViewed>=5) state.achievements[1].unlocked=true;
+  if(state.streak>=3) state.achievements[2].unlocked=true;
+  if(state.xp>=500) state.achievements[3].unlocked=true;
+  if(acc>=90&&state.totalAnswers>=5) state.achievements[4].unlocked=true;
+  if(state.streak>=1) state.achievements[5].unlocked=true;
+  if(state.xp>=200) state.achievements[6].unlocked=true;
+  if(state.xp>=1000) state.achievements[7].unlocked=true;
+
+  document.getElementById('achGrid').innerHTML=state.achievements.map(a=>`
+  <div class="ach-item" onclick="showToast('${a.unlocked?'🏆 '+a.name:'🔒 Bloqueado'}')">
+    <div class="ach-icon ${a.unlocked?'unlocked':'locked'}">${a.icon}</div>
+    <div class="ach-name">${a.name}</div>
+  </div>`).join('');
+  saveState();
+}
+
+// ─── XP SYSTEM ───────────────────────────────────────
+function addXP(amount){
+  state.xp+=amount;
+  document.getElementById('xpDisplay').textContent=state.xp+' XP';
+  saveState();
+}
+
+// ─── TOAST ────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// Initial vocab progress
+setTimeout(()=>{if(document.getElementById('vocabProgress'))updateVocabProgress()},100);
+</script>
+</body>
+</html>
